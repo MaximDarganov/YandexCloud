@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Рассылка мероприятий</title>
+    <link rel="stylesheet" href="./style.css?v=2" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <h1>Сервис рассылок ближайших мероприятий</h1>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Подписка пользователя</h2>
+          <label>Имя</label>
+          <input id="subName" placeholder="Иван" />
+          <label>Email</label>
+          <input id="subEmail" placeholder="ivan@example.com" />
+          <div class="btns">
+            <button class="good" id="btnSubscribe">Подписаться</button>
+          </div>
+          <div class="hint" id="subMsg"></div>
+        </div>
+
+        <div class="card">
+          <h2>Админ: мероприятия</h2>
+          <label>ADMIN_TOKEN</label>
+          <input id="adminToken" placeholder="Введите токен администратора" />
+
+          <div class="row">
+            <div>
+              <label>Название</label>
+              <input id="evTitle" placeholder="Олимпиада по математике" />
+            </div>
+            <div>
+              <label>Дата и время (UTC)</label>
+              <input id="evTime" type="datetime-local" />
+            </div>
+          </div>
+
+          <label>Место</label>
+          <input id="evLocation" placeholder="Актовый зал" />
+          <label>Описание</label>
+          <textarea id="evDesc" placeholder="Краткое описание мероприятия"></textarea>
+
+          <div class="btns">
+            <button id="btnAddEvent">Добавить</button>
+            <button class="secondary" id="btnRefresh">Обновить список</button>
+          </div>
+          <div class="hint" id="evMsg"></div>
+        </div>
+
+        <div class="card">
+          <h2>Админ: рассылка (демо)</h2>
+          <label>За сколько дней вперёд искать мероприятия</label>
+          <input id="daysAhead" value="7" />
+          <div class="btns">
+            <button class="danger" id="btnDispatch">Сделать рассылку</button>
+          </div>
+          <div class="hint" id="dispatchMsg"></div>
+        </div>
+
+        <div class="card">
+          <h2>Ближайшие мероприятия</h2>
+          <div class="hint">Список берётся из YDB через API.</div>
+          <div class="events" id="events"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js?v=2"></script>
+  </body>
+</html>
+
+

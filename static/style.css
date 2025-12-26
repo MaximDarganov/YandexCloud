@@ -1,0 +1,144 @@
+:root {
+  --bg: #0b1020;
+  --card: #121a33;
+  --muted: #93a4c7;
+  --text: #e9eeff;
+  --accent: #6e7bff;
+  --accent2: #44d7b6;
+  --danger: #ff5a7a;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 10% 0%, #17224a 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #f3f5ff;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0 6px;
+}
+
+input, textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 10px;
+  color: var(--text);
+  outline: none;
+}
+
+textarea { min-height: 92px; resize: vertical; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .row { grid-template-columns: 1fr; }
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 700;
+}
+
+button.secondary { background: rgba(255,255,255,0.10); color: var(--text); }
+button.good { background: var(--accent2); color: #062016; }
+button.danger { background: var(--danger); color: #25000a; }
+
+/* раньше тут был блок .out для вывода JSON; убрали по просьбе */
+
+.events {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.event {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(0,0,0,0.18);
+}
+
+.event .t {
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.event .m {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
